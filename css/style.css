@@ -1,0 +1,290 @@
+:root {
+  --bg: #2c3e50;
+  --primary: #3498db;
+  --text: #333;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f4;
+  color: var(--text);
+  height: 100%;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
+
+section {
+  scroll-snap-align: start;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 2rem;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--bg);
+  color: #fff;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f4f4f4;
+}
+
+.navbar-logo span {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.navbar-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navbar-nav a:hover {
+  color: var(--primary);
+}
+
+.navbar-extra a {
+  color: #fff;
+  margin-left: 1rem;
+}
+
+/* Hero */
+.hero {
+  background: url("../img/ps.jpg") no-repeat center center/cover;
+  text-align: center;
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero span {
+  color: var(--primary);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+/* About */
+.about {
+  background: #fff;
+}
+
+.about h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.about h2 span {
+  color: var(--primary);
+}
+
+.about .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-img img {
+  max-width: 300px;
+  border-radius: 10px;
+}
+
+.about .content {
+  max-width: 500px;
+}
+
+.about .content h3 {
+  margin-bottom: 1rem;
+  color: var(--bg);
+}
+
+/* Koleksi */
+.koleksi h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.koleksi h2 span {
+  color: var(--primary);
+}
+
+.book-search {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.book-search input {
+  padding: 0.8rem;
+  width: 300px;
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+}
+
+.category-filter {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.category-filter button {
+  margin: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--bg);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.category-filter button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.book-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.book-card {
+  background: #fff;
+  color: var(--bg);
+  border-radius: 10px;
+  padding: 1rem;
+  width: 200px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+.book-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.book-card h3 {
+  margin: 1rem 0 0.5rem;
+}
+
+/* Animasi card */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Contact / Login & Register */
+.contact {
+  background: #fff;
+  text-align: center;
+}
+
+.contact h2 {
+  margin-top: 2rem;
+}
+
+.contact h2 span {
+  color: var(--primary);
+}
+
+.login-form,
+.register-form {
+  max-width: 400px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  color: var(--bg);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.login-form input,
+.register-form input {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+}
+
+.login-form button,
+.register-form button {
+  background: var(--bg);
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-form button:hover,
+.register-form button:hover {
+  background: var(--primary);
+}
+
+/* Responsive */
+#hamburger-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #hamburger-menu {
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .navbar-nav {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    background: var(--bg);
+    flex-direction: column;
+    width: 200px;
+    transition: right 0.3s ease;
+  }
+
+  .navbar-nav.active {
+    right: 0;
+  }
+
+  .about .row {
+    flex-direction: column;
+    text-align: center;
+  }
+}
